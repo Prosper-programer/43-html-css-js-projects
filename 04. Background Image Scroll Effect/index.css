@@ -1,0 +1,110 @@
+/* 
+    Project: Background Scroll Interaction Styles
+    Description: Elegant hero layout with anchored background and readable content section.
+*/
+
+:root {
+    --primary-text: #1e293b;
+    --secondary-text: #64748b;
+    --accent-color: #3b82f6;
+    --bg-overlay: rgba(0, 0, 0, 0.3); /* Subtle dark overlay for initial clarity */
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--primary-text);
+    background-color: #fff;
+    line-height: 1.6;
+}
+
+/* Background Image Layer
+   The height and background-size will be modified dynamically by JS
+*/
+.bg-image {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(var(--bg-overlay), var(--bg-overlay)), 
+                url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?q=80&w=2070&auto=format&fit=crop');
+    background-position: center;
+    background-size: 160%; /* Initial zoom state */
+    background-attachment: fixed;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1; /* Keep behind content */
+}
+
+/* Main content wrapper */
+.container {
+    padding-top: 100vh; /* Push content below the hero image */
+    max-width: 800px;
+    margin: 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* Hero text section */
+.hero-text {
+    position: absolute;
+    top: 50vh;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    width: 90%;
+    z-index: 1;
+}
+
+.hero-text h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+/* Body content styling */
+.content-body {
+    background-color: white;
+    padding: 4rem 2rem;
+    box-shadow: 0 -20px 40px rgba(0,0,0,0.1);
+    border-radius: 20px 20px 0 0;
+    margin-top: -50px; /* Slight overlap for premium feel */
+    position: relative;
+    z-index: 2;
+}
+
+.content-body p {
+    color: var(--secondary-text);
+    font-size: 1.15rem;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+/* Footer Section */
+footer {
+    padding: 3rem 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--secondary-text);
+}
+
+/* Base Responsive adjustments */
+@media (max-width: 600px) {
+    .content-body {
+        padding: 2rem 1rem;
+    }
+}

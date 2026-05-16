@@ -1,0 +1,104 @@
+/* 
+    Project: Premium Loading Bar Styles
+    Description: Modern glassmorphic progress bar with neon accents and fluent typography.
+*/
+
+:root {
+    --bg-color: #0f172a;
+    --text-primary: #f8fafc;
+    --text-muted: #64748b;
+    --bar-bg: rgba(255, 255, 255, 0.05);
+    --bar-accent: linear-gradient(90deg, #38bdf8, #818cf8);
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+}
+
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 450px;
+    padding: 2rem;
+}
+
+header {
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+.counter {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #38bdf8;
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+}
+
+/* Background of the Loading Bar */
+.loading-bar-back {
+    height: 12px;
+    background-color: var(--bar-bg);
+    width: 100%;
+    border-radius: 50px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Foreground (Progress) of the Loading Bar */
+.loading-bar-front {
+    height: 100%;
+    background: var(--bar-accent);
+    width: 0%; /* Updated via JS */
+    border-radius: 50px;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+    transition: width 0.1s ease-out;
+}
+
+/* Optional: Subtle pulse animation for the bar */
+.loading-bar-front::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    animation: shine 2s infinite linear;
+}
+
+@keyframes shine {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+}

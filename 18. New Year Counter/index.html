@@ -1,0 +1,51 @@
+<!-- 
+    Project: Premium New Year Countdown
+    Description: A high-end festive countdown timer that tracks the time remaining until next year.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Year Countdown | Premium JS Project</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="background-overlay"></div>
+
+    <header>
+        <h2>Countdown to the Future</h2>
+        <div class="year" id="year-display">202X</div>
+    </header>
+
+    <!-- Main Countdown Grid -->
+    <div class="countdown">
+        <div class="count-card">
+            <span id="day">00</span>
+            <small>Days</small>
+        </div>
+        <div class="count-card">
+            <span id="hour">00</span>
+            <small>Hours</small>
+        </div>
+        <div class="count-card">
+            <span id="minutes">00</span>
+            <small>Minutes</small>
+        </div>
+        <div class="count-card">
+            <span id="seconds">00</span>
+            <small>Seconds</small>
+        </div>
+    </div>
+
+    <!-- Countdown Engine -->
+    <script src="index.js"></script>
+</body>
+</html>

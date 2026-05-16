@@ -1,0 +1,87 @@
+/* 
+    Project: Premium Mini Calendar Styles
+    Description: Modern 'Calendar Leaf' design with high-contrast elements and professional shadows.
+*/
+
+:root {
+    --bg-color: #0f172a;
+    --cal-bg: #ffffff;
+    --cal-accent: #ef4444; /* Crimson Red */
+    --text-primary: #1e293b;
+    --text-muted: #64748b;
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: grid;
+    place-content: center;
+    height: 100vh;
+    background-color: var(--bg-color);
+    font-family: var(--font-main);
+    color: var(--text-primary);
+}
+
+/* Main Calendar Widget Container */
+.calendar-container {
+    background-color: var(--cal-bg);
+    width: 280px;
+    height: 320px;
+    text-align: center;
+    border-radius: 1.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.calendar-container:hover {
+    transform: translateY(-10px);
+}
+
+/* Month Header (The Red Top) */
+.month-name {
+    background-color: var(--cal-accent);
+    color: white;
+    padding: 1.5rem 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 4px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Date Core Section */
+.date-body {
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: calc(100% - 75px); /* Remaining height after header */
+}
+
+.day-name {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-bottom: 0.25rem;
+}
+
+.day-number {
+    font-size: 6rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text-primary);
+}
+
+.year {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-top: 0.5rem;
+    letter-spacing: 2px;
+}

@@ -1,0 +1,438 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  /* Original fixed background */
+  background: url('assets/bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  backdrop-filter: blur(5px);
+  /* Added for smooth dynamic background swaps */
+  transition: background 1s ease-in-out;
+}
+
+/* 
+   Main Weather App Card 
+   Uses Glassmorphism (blur + semi-transparent gradient)
+*/
+.weather_app_container {
+  width: 95%;
+  max-width: 450px;
+  min-height: 600px;
+  height: auto;
+  margin: 20px auto;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0.15));
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(25px);
+  padding: 30px 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  animation: fadein 2s ease-in forwards;
+  transition: all .3s ease;
+}
+
+/* Search Bar Styling */
+.weather_app_container .search_container{
+  position: relative;
+}
+
+.weather_app_container .search_container input {
+  padding: 10px 20px;
+  width: 100%;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  outline: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: rgb(51, 50, 50);
+  font-weight: bold;
+  text-transform: capitalize;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.weather_app_container .search_container input:focus {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.weather_app_container .search_container input::placeholder {
+  text-transform: capitalize;
+}
+
+/* Search Icon inside the input */
+.weather_app_container .search_container > i {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translate(-50%,-50%);
+  cursor: pointer;
+}
+
+/* Empty State / Initial Search Message Styling */
+.weather_app_container .search_city_image_container {
+  padding: 20px;
+}
+
+.weather_app_container .search_city_image_container img {
+  width: 100%;
+  height: auto;
+}
+
+.weather_app_container .search_city_text h1 {
+  font-size: 2.2rem;
+  color: white;
+  text-align: center;
+  text-transform: capitalize;
+} 
+
+.weather_app_container .search_city_text p {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  color: white;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+/* City Not Found Styling */
+.weather_app_container .notfound_image_container {
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.weather_app_container .notfound_image_container img {
+  width: 100%;
+  height: auto;
+}
+
+.weather_app_container .notfound_image_container .not_found_text{
+  margin-top: 20px;
+}
+
+.weather_app_container .notfound_image_container .not_found_text h1 {
+  font-size: 2.2rem;
+  color: white;
+  text-align: center;
+  text-transform: capitalize;
+} 
+
+.weather_app_container .notfound_image_container .not_found_text p {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  color: white;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+/* Dynamic Results Container */
+.weather_app_container .city_details {
+  display: flex;
+  flex-direction: column;
+  margin-top: 35px;
+  gap: 35px;
+}
+
+/* City Header (Name and Date) */
+.weather_app_container .city_details .city_info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.weather_app_container .city_details .city_info .city_name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.weather_app_container .city_details .city_info .city_time .time {
+  color: rgb(46, 46, 46);
+  font-weight: bold;
+}
+
+/* Main Climate Info (Large Icon and Degrees) */
+.weather_app_container .city_details .city_climate {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.weather_app_container .city_details .city_climate .cloud i {
+  font-size: 6.5rem;
+  /* Dynamic color and glow handled by script.js */
+}
+
+.weather_app_container .city_details .city_climate .degree {
+  font-size: 4.5rem;
+  color: white;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.weather_app_container .city_details .city_climate .clouds {
+  font-size: 2.2rem;
+  color: white;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: capitalize;
+}
+
+/* Humidity and Wind Speed Row */
+.weather_app_container .city_data {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.weather_app_container .city_data .humidity_container,
+.weather_app_container .city_data .wind_speed_container {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.weather_app_container .city_data .humidity_container i,
+.weather_app_container .city_data .wind_speed_container i {
+  font-size: 2rem;
+  color: white;
+}
+
+.weather_app_container .city_data .humidity_text p,
+.weather_app_container .city_data .wind_speed_text p {
+  color: white;
+}
+
+.weather_app_container .city_data .humidity_text>.text,
+.weather_app_container .city_data .wind_speed_text>.text {
+  color: rgb(46, 46, 46);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.weather_app_container .city_data .humidity_text p:last-child,
+.weather_app_container .city_data .wind_speed_text p:last-child {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Weekly Forecast Horizontal Scroll */
+.weather_app_container .city_week_info_container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 5px 15px 5px;
+  scroll-behavior: smooth;
+}
+
+/* Custom Sleek Scrollbar */
+.weather_app_container .city_week_info_container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.weather_app_container .city_week_info_container::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+.weather_app_container .city_week_info_container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+}
+
+.weather_app_container .city_week_info_container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* Individual Forecast Card Styling */
+.weather_app_container .city_week_info_container .city_week_info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 15px 10px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  gap: 12px;
+  width: 75px;
+  min-width: 75px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.weather_app_container .city_week_info_container .city_week_info:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.weather_app_container .city_week_info_container .city_week_info i {
+  font-size: 2rem;
+  color: white;
+}
+
+.weather_app_container .city_week_info_container .city_week_info p.degree {
+  color: white;
+  font-weight: bold;
+}
+
+.weather_app_container .city_week_info_container .city_week_info .day_name {
+  color: rgb(46, 46, 46);
+  font-weight: bold;
+}
+
+/* Loading Overlay (3 Bouncing Dots) */
+.loader_container {
+  width: 100px;
+  height: 60px;
+  border-radius: 30px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: none; /* Controlled by JS */
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.dots_loader {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background-color: white;
+  border-radius: 50%;
+  animation: bounce 0.6s infinite alternate;
+}
+
+/* Animation Delays for the Wave Effect */
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Bouncing Keyframe Animation */
+@keyframes bounce {
+  from {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+}
+/* Animation class to be applied via JS */
+.sections_animate {
+  animation: fadein 0.8s ease-out forwards;
+}
+
+@keyframes fadein {
+  from {
+    transform: scale(0.9) translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* 
+   RESPONSIVENESS 
+   Optimizations for mobile screens
+*/
+@media (max-width: 480px) {
+  .weather_app_container {
+    padding: 25px 15px;
+    min-height: auto;
+  }
+
+  /* Scaling down large text and icons */
+  .weather_app_container .city_details .city_climate .cloud i {
+    font-size: 5rem;
+  }
+
+  .weather_app_container .city_details .city_climate .degree {
+    font-size: 3.5rem;
+  }
+
+  .weather_app_container .city_details .city_climate .clouds {
+    font-size: 1.8rem;
+  }
+
+  .weather_app_container .city_data .humidity_container i,
+  .weather_app_container .city_data .wind_speed_container i {
+    font-size: 1.5rem;
+  }
+
+  .weather_app_container .city_data .humidity_text p:last-child,
+  .weather_app_container .city_data .wind_speed_text p:last-child {
+    font-size: 1rem;
+  }
+
+  /* Making forecast cards slightly smaller */
+  .weather_app_container .city_week_info_container .city_week_info {
+    width: 65px;
+    min-width: 65px;
+    padding: 10px 8px;
+  }
+}
+
+/* Adjustments for short screens (landscape phones) */
+@media (max-height: 650px) {
+  body {
+    align-items: flex-start;
+    padding-top: 20px;
+    height: auto;
+    min-height: 100vh;
+  }
+}
+
+/* Specific animation for the absolute-centered loader */
+.loader_animate {
+  animation: loaderFadeIn 0.8s ease-out forwards;
+}
+
+@keyframes loaderFadeIn {
+  from {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Weather App | 43JS</title>
+  <!-- Main Styling -->
+  <link rel="stylesheet" href="index.css">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+  <!-- Main App Container -->
+  <div class="weather_app_container">
+    
+    <!-- Search Bar Section -->
+    <div class="search_container">
+      <input type="text" placeholder="Search a city" class="city_inputed">
+      <i class="fas fa-magnifying-glass"></i>
+    </div>
+
+    <!-- Default View: Prompt to Search -->
+    <div class="search_city_container" style="display: block;">
+      <div class="search_city_image_container">
+        <img src="assets/search-city.png" alt="search city">
+      </div>
+      <div class="search_city_text">
+        <h1>Search city</h1>
+        <p>find out the weather condition <br> of the city</p>
+      </div>
+    </div>
+
+    <!-- Error View: City Not Found -->
+    <div class="notfound_image_container" style="display: none;">
+      <img src="assets/not-found.png" alt="">
+      <div class="not_found_text">
+        <h1>City Not Found</h1>
+        <p>verify the city name</p>
+      </div>
+    </div>
+
+    <!-- Results View: Weather Details -->
+    <div class="city_details" style="display: none;">
+      <!-- Top Section: City Name & Date -->
+      <div class="city_info">
+        <div class="city_name">
+          <i class="fas fa-location-dot"></i>
+          <div class="name" id="city_name">Yaounde</div>
+        </div>
+        <div class="city_time">
+          <p class="time" id="current_date">Thu, 08 Aug</p>
+        </div>
+      </div>
+
+      <!-- Center Section: Main Climate Icon & Degrees -->
+      <div class="city_climate">
+        <div class="cloud"><i class="fas fa-cloud-sun"></i></div>
+        <div class="degrees_container">
+          <h1 class="degree">30°C</h1>
+          <h1 class="clouds">Clouds</h1>
+        </div>
+      </div>
+
+      <!-- Middle Section: Humidity & Wind Speed -->
+      <div class="city_data">
+        <div class="humidity_container">
+          <i class="fas fa-droplet"></i>
+          <div class="humidity_text">
+            <p class="text">Humidity</p>
+            <p class="humidity">50%</p>
+          </div>
+        </div>
+        <div class="wind_speed_container">
+          <i class="fas fa-wind"></i>
+          <div class="wind_speed_text">
+            <p class="text">Wind Speed</p>
+            <p class="wind_speed">10 km/h</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Section: Weekly Forecast Cards (Dynamic) -->
+      <div class="city_week_info_container">
+        <!-- Weekly forecast will be generated dynamically by index.js -->
+      </div>
+    </div>
+
+    <!-- Loading Screen Section -->
+    <div class="loader_container" style="display: none;">
+      <div class="dots_loader">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Main Script Logic -->
+  <script src="index.js"></script>
+</body>
+
+</html>

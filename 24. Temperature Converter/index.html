@@ -1,0 +1,69 @@
+<!-- 
+    Project: Premium Temperature Converter
+    Description: A precision scientific tool for real-time conversion between Celsius, Fahrenheit, and Kelvin.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter | Premium JS Project</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="heading">Thermal Conversion</h1>
+            <p>Precise real-time science at your fingertips</p>
+        </header>
+
+        <main class="converter-body">
+            <!-- Celsius Input Card -->
+            <div class="temp-card" id="card-celsius">
+                <label for="celsius">Celsius (°C)</label>
+                <input  
+                    oninput="computeTemp(event)"
+                    type="number"
+                    name="Celsius" 
+                    id="celsius" 
+                    placeholder="0" 
+                    class="input">
+            </div>
+
+            <!-- Fahrenheit Input Card -->
+            <div class="temp-card" id="card-fahrenheit">
+                <label for="fahrenheit">Fahrenheit (°F)</label>
+                <input  
+                    oninput="computeTemp(event)"
+                    type="number"
+                    name="Fahrenheit" 
+                    id="fahrenheit" 
+                    placeholder="32" 
+                    class="input">
+            </div>
+
+            <!-- Kelvin Input Card -->
+            <div class="temp-card" id="card-kelvin">
+                <label for="kelvin">Kelvin (K)</label>
+                <input  
+                    oninput="computeTemp(event)"
+                    type="number"
+                    name="Kelvin" 
+                    id="kelvin" 
+                    placeholder="273.15" 
+                    class="input">
+            </div>
+        </main>
+    </div>
+
+    <!-- Conversion Logic -->
+    <script src="index.js"></script>
+</body>
+</html>

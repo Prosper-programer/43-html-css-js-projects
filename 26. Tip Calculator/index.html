@@ -1,0 +1,54 @@
+<!-- 
+    Project: Premium Tip Calculator
+    Description: A precision fintech utility for real-time gratuity and billing calculation.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tip Calculator | Premium JS Project</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="billing-container">
+        <header>
+            <h1 class="title">Bill Splitter</h1>
+            <p class="subtitle">Enter your transaction details below</p>
+        </header>
+
+        <main class="calculator-body">
+            <!-- Amount Inputs -->
+            <div class="input-group">
+                <label for="bill">Bill Amount ($)</label>
+                <input type="number" id="bill" placeholder="0.00" min="0">
+            </div>
+
+            <div class="input-group">
+                <label for="tip">Tip Percentage (%)</label>
+                <input type="number" id="tip" placeholder="15" min="0">
+            </div>
+
+            <button id="calculate" class="calc-btn">Calculate Total</button>
+
+            <!-- Results Display -->
+            <footer class="results-footer">
+                <div class="total-display">
+                    <span class="label">Total to Pay</span>
+                    <h2 id="total">$0.00</h2>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Fintech Logic -->
+    <script src="index.js"></script>
+</body>
+</html>

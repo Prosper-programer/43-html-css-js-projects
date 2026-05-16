@@ -1,0 +1,227 @@
+/* 
+    Project: Premium Cinematic Trailer Popup (Project 43)
+    Description: Knowledge dashboard aesthetic for a high-end movie preview utility.
+    Part of: 43JS Challenge
+*/
+
+:root {
+    --bg-dark: #020617;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --accent-primary: #ef4444; /* Cinematic Red */
+    --accent-secondary: #dc2626;
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1.5rem;
+    overflow-x: hidden;
+}
+
+/* Base Wrapper */
+.main-wrapper {
+    width: 100%;
+    max-width: 900px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Movie Card Styling */
+.movie-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+}
+
+.poster-viewport {
+    position: relative;
+    height: 100%;
+    min-height: 400px;
+}
+
+.movie-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.movie-card:hover .movie-poster {
+    transform: scale(1.05);
+}
+
+.poster-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent, var(--card-bg));
+}
+
+.movie-content {
+    padding: 4rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.category-pill {
+    display: inline-block;
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--accent-primary);
+    padding: 0.5rem 1.25rem;
+    border-radius: 2rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+.movie-content h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+}
+
+.description {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+}
+
+/* Watch Button */
+.watch-btn {
+    background: var(--accent-primary);
+    color: #fff;
+    border: none;
+    padding: 1.25rem 2.5rem;
+    border-radius: 1.25rem;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.watch-btn:hover {
+    background: var(--accent-secondary);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px -5px rgba(239, 68, 68, 0.4);
+}
+
+/* Trailer Modal Section */
+.trailer-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(2, 6, 23, 0.95);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.trailer-container.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 90%;
+    max-width: 1000px;
+    transform: scale(0.9);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.trailer-container.active .video-wrapper {
+    transform: scale(1);
+}
+
+.video-wrapper video {
+    max-width: 100%;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 1.5rem;
+    box-shadow: 0 0 100px rgba(0, 0, 0, 0.5);
+    outline: none;
+    border: 1px solid var(--card-border);
+}
+
+/* Close Button */
+.close-btn {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    background: var(--accent-primary);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 1.25rem;
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.close-btn:hover {
+    transform: rotate(90deg) scale(1.1);
+    background: #fff;
+    color: var(--accent-primary);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 850px) {
+    .movie-card { grid-template-columns: 1fr; }
+    .poster-viewport { height: 300px; min-height: 250px; }
+    .movie-content { padding: 3rem 2rem; }
+    .movie-content h1 { font-size: 2.75rem; }
+    .poster-overlay {
+        background: linear-gradient(to bottom, transparent, var(--card-bg));
+    }
+}

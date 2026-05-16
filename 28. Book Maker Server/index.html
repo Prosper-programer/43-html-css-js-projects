@@ -1,0 +1,70 @@
+<!-- 
+    Project: Premium Digital Vault (Bookmark Manager)
+    Description: A high-end utility for organizing and persisting digital links with modern aesthetics.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Vault | Premium Bookmark Manager</title>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="vault-card">
+            <!-- Header Section -->
+            <header class="header">
+                <div class="title-area">
+                    <h1>Link Vault</h1>
+                    <p class="subtitle">Secure your digital collection</p>
+                </div>
+            </header>
+
+            <!-- Bookmark Entry Area -->
+            <section class="input-section">
+                <form id="bookmark-form" class="vault-form">
+                    <div class="input-group">
+                        <label for="urlName">Library Label</label>
+                        <input type="text" placeholder="e.g. My Portfolio" id="urlName" required autocomplete="off">
+                    </div>
+                    <div class="input-group">
+                        <label for="urlAddress">Resource URL</label>
+                        <input type="url" placeholder="https://..." id="urlAddress" required autocomplete="off">
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-plus"></i> Secure Link
+                    </button>
+                </form>
+            </section>
+
+            <!-- Bookmark Collection Grid -->
+            <main class="collection-area">
+                <ul id="url_list" class="url_list">
+                    <!-- Dynamic bookmarks populated via JS -->
+                </ul>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state">
+                    <i class="fas fa-folder-open"></i>
+                    <p>Your vault is empty. Start adding links!</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Vault Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
+

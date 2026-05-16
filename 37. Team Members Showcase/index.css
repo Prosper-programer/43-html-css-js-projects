@@ -1,0 +1,247 @@
+/* 
+    Project: Premium Team Showcase (Project 37)
+    Description: A high-end member dashboard featuring glassmorphic cards, 
+    vibrant profile accents, and professional typography.
+    Part of: 43JS Challenge
+*/
+
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --accent-primary: #a78bfa;
+    --accent-secondary: #8b5cf6;
+    --accent-gradient: linear-gradient(135deg, #a78bfa, #8b5cf6);
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --font-main: 'Outfit', sans-serif;
+    --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image:
+        radial-gradient(circle at 0% 0%, rgba(167, 139, 250, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 100% 100%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    padding: 4rem 1.5rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 5rem;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+header h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin-bottom: 1rem;
+    background: linear-gradient(to right, #fff, var(--text-muted));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Team Grid Layout */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 5rem;
+}
+
+/* Team Card Styling */
+.team-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 2rem;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent-primary);
+}
+
+.card-top {
+    position: relative;
+    padding: 3rem 2rem 1.5rem;
+    text-align: center;
+}
+
+.profile-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: var(--accent-gradient);
+    opacity: 0.1;
+    z-index: 0;
+}
+
+.profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 2.5rem;
+    margin: 0 auto 1.5rem;
+    position: relative;
+    z-index: 1;
+    padding: 6px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+}
+
+.profile-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 2rem;
+    transition: transform 0.3s ease;
+}
+
+.team-card:hover .profile-img img {
+    transform: scale(1.05);
+}
+
+.card-top h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.role {
+    color: var(--accent-primary);
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-bottom {
+    padding: 0 2rem 3rem;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.bio {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+}
+
+/* Social Icons */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.social-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--card-border);
+    border-radius: 1rem;
+    display: grid;
+    place-content: center;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 1.25rem;
+}
+
+.social-icon:hover {
+    color: #fff;
+    background: var(--accent-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(167, 139, 250, 0.3);
+}
+
+/* CTA Section */
+.team-cta {
+    text-align: center;
+    background: rgba(167, 139, 250, 0.05);
+    border: 1px solid var(--card-border);
+    border-radius: 2.5rem;
+    padding: 4rem 2rem;
+}
+
+.team-cta h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.team-cta p {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.cta-button {
+    display: inline-block;
+    background: var(--accent-primary);
+    color: var(--bg-dark);
+    padding: 1.25rem 2.5rem;
+    border-radius: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px -5px rgba(167, 139, 250, 0.4);
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5rem;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+}

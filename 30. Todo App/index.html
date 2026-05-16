@@ -1,0 +1,86 @@
+<!-- 
+    Project: Premium Productivity Hub (Todo V2)
+    Description: A high-end task management ecosystem with status filtering and persistent storage.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Hub | Premium Task Manager</title>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-layout">
+        <div class="hub-card">
+            <!-- Header Section -->
+            <header class="hub-header">
+                <div class="date-area">
+                    <p id="time" class="current-date">Fetching date...</p>
+                    <h1>My Tasks</h1>
+                </div>
+                <div class="header-icon">
+                    <i class="fas fa-check-double"></i>
+                </div>
+            </header>
+
+            <!-- Input Area -->
+            <section class="entry-section">
+                <form id="todo-form" class="entry-form">
+                    <input type="text" id="task_name" placeholder="Define your next objective..." autocomplete="off">
+                    <button type="submit" id="add_task">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Status Navigation -->
+            <nav class="hub-nav">
+                <button class="nav-toggle active" data-filter="all" id="all">All</button>
+                <button class="nav-toggle" data-filter="active" id="active">Active</button>
+                <button class="nav-toggle" data-filter="completed" id="completed">Completed</button>
+            </nav>
+
+            <!-- Task Display Engine -->
+            <main class="task-viewport">
+                <ul id="task_container" class="task-list">
+                    <!-- Tasks dynamically injected via JS -->
+                </ul>
+
+                <!-- Empty State -->
+                <div class="empty-hub" id="empty-hub">
+                    <div class="illustration">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <p>All objectives secured. Time for a breather!</p>
+                </div>
+            </main>
+
+            <!-- Footer Metrics -->
+            <footer class="hub-footer">
+                <div class="stat-item">
+                    <span id="task_num" class="count">0</span>
+                    <span class="label">pending</span>
+                </div>
+                <button id="clear" class="clear-btn">
+                    <i class="fas fa-magic"></i> Clear Completed
+                </button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Productivity Engine -->
+    <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,163 @@
+/* 
+    Project: Premium Tip Calculator Styles
+    Description: Fintech dashboard aesthetic with glassmorphic containers and precise UI scaling.
+*/
+
+:root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --card-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-success: #22c55e;
+    --accent-primary: #38bdf8;
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: grid;
+    place-content: center;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.03) 0%, transparent 50%);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+}
+
+.billing-container {
+    background-color: var(--card-bg);
+    width: 450px;
+    max-width: 95vw;
+    padding: 3rem;
+    border-radius: 2rem;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+header {
+    margin-bottom: 2.5rem;
+}
+
+.title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* Input Section Styling */
+.calculator-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.input-group {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    padding-left: 0.5rem;
+}
+
+/* Input Styling */
+input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--card-border);
+    padding: 1.25rem;
+    border-radius: 1rem;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    border-color: var(--accent-primary);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.1);
+}
+
+/* Action Button */
+.calc-btn {
+    background: var(--accent-success);
+    color: white;
+    border: none;
+    padding: 1.25rem;
+    border-radius: 1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 15px -3px rgba(34, 197, 94, 0.2);
+    margin: 1rem 0;
+}
+
+.calc-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 20px 25px -5px rgba(34, 197, 94, 0.3);
+}
+
+.calc-btn:active {
+    transform: translateY(0);
+}
+
+/* Result Display */
+.results-footer {
+    margin-top: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.total-display {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.total-display .label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.total-display h2 {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--accent-primary);
+    letter-spacing: -2px;
+}
+
+/* Responsive adjustment */
+@media (max-width: 480px) {
+    .billing-container {
+        padding: 2rem;
+    }
+}

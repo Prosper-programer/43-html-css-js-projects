@@ -1,0 +1,92 @@
+<!-- 
+    Project: Premium Rock Paper Scissors (Project 33)
+    Description: A high-fidelity gaming dashboard featuring automated 
+    computer opponents and persistent score tracking.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors | 43JS Premium Suite</title>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="rock.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="gaming-card">
+            <header class="card-header">
+                <div class="icon-badge">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h1>R-P-S Master</h1>
+                <p>Strategic probability engagement module.</p>
+            </header>
+
+            <main class="game-viewport">
+                <div class="choices-grid">
+                    <button class="choice-btn" id="rock" title="Rock">
+                        <i class="fas fa-hand-back-fist"></i>
+                        <span>Rock</span>
+                    </button>
+                    <button class="choice-btn" id="paper" title="Paper">
+                        <i class="fas fa-hand"></i>
+                        <span>Paper</span>
+                    </button>
+                    <button class="choice-btn" id="scissors" title="Scissors">
+                        <i class="fas fa-hand-scissors"></i>
+                        <span>Scissors</span>
+                    </button>
+                </div>
+
+                <div class="result-display">
+                    <div class="result-indicator">
+                        <div class="selection-box player">
+                            <span class="label">PLAYER</span>
+                            <div class="icon-view" id="result1">
+                                <i class="fas fa-question pulse"></i>
+                            </div>
+                        </div>
+                        <div class="vs-badge">VS</div>
+                        <div class="selection-box computer">
+                            <span class="label">COMPUTER</span>
+                            <div class="icon-view" id="result2">
+                                <i class="fas fa-question pulse"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <h2 id="game-status">CHOOSE YOUR MOVE</h2>
+                </div>
+            </main>
+
+            <footer class="card-footer">
+                <div class="score-board">
+                    <div class="score-group player">
+                        <span class="score-label">Player</span>
+                        <span class="score-value" id="score1">0</span>
+                    </div>
+                    <div class="score-group computer">
+                        <span class="score-label">Computer</span>
+                        <span class="score-value" id="score2">0</span>
+                    </div>
+                </div>
+                <button id="reset-btn" class="secondary-btn">
+                    <i class="fas fa-rotate-right"></i> Reset Stats
+                </button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Gameplay Engine -->
+    <script src="rock.js"></script>
+</body>
+</html>

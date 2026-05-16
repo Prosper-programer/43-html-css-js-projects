@@ -1,0 +1,82 @@
+<!-- 
+    Project: Password Generator
+    Description: A tool to generate strong, secure passwords with customizable options.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Premium Password Generator | 43JS</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+    <main class="password_container">
+        <header>
+            <h1>Password Generator</h1>
+        </header>
+
+        <section class="password_display">
+            <p id="password">Click Generate</p>
+            <button id="copy-btn" title="Copy to clipboard">
+                <i class="far fa-copy"></i>
+                <i class="fas fa-check active" style="display: none;"></i>
+            </button>
+        </section>
+
+        <section class="options">
+            <div class="option">
+                <label for="length">Password Length</label>
+                <div class="range-container">
+                    <input type="range" min="6" max="32" value="12" id="length" />
+                    <span id="length-value">12</span>
+                </div>
+            </div>
+
+            <div class="option">
+                <label for="upper">Include Uppercase</label>
+                <input type="checkbox" id="upper" checked />
+            </div>
+
+            <div class="option">
+                <label for="lower">Include Lowercase</label>
+                <input type="checkbox" id="lower" checked />
+            </div>
+
+            <div class="option">
+                <label for="number">Include Numbers</label>
+                <input type="checkbox" id="number" checked />
+            </div>
+
+            <div class="option">
+                <label for="symbol">Include Symbols</label>
+                <input type="checkbox" id="symbol" checked />
+            </div>
+        </section>
+
+        <button class="generatebtn" id="generatebtn">
+            <i class="fas fa-key"></i>
+            <span>Generate Password</span>
+        </button>
+
+        <section class="password_Strength">
+            <div class="strength">
+                <p>Password Strength:</p>
+                <p class="strength-level">Medium</p>
+            </div>
+            <div class="strength-bar">
+                <div class="bar"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>

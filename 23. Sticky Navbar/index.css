@@ -1,0 +1,168 @@
+/* 
+    Project: Premium Sticky Navigation Styles
+    Description: Modern glassmorphic navbar with smooth scroll-based state changes.
+*/
+
+:root {
+    --bg-dark: #0f172a;
+    --hero-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --nav-height: 80px;
+    --accent-color: #38bdf8;
+    --text-primary: #ffffff;
+    --text-body: #94a3b8;
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-family: var(--font-main);
+    line-height: 1.6;
+}
+
+/* Navigation Bar - Initial State */
+.navbar {
+    height: var(--nav-height);
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background-color: transparent;
+}
+
+.nav-content {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Navbar - Active/Scrolled State */
+.navbar.active {
+    background-color: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(15px);
+    height: calc(var(--nav-height) * 0.8);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+}
+
+/* Logo and Icons */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -1px;
+}
+
+.logo i {
+    font-size: 2rem;
+    color: var(--accent-color);
+}
+
+/* Navigation Links */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--accent-color);
+}
+
+/* Hero Section */
+.top-container {
+    height: 100vh;
+    background: var(--hero-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative grid background for hero */
+.top-container::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(var(--accent-color) 0.5px, transparent 0.5px);
+    background-size: 40px 40px;
+    opacity: 0.1;
+}
+
+.hero-content h1 {
+    font-size: 4.5rem;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -2px;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    color: var(--text-body);
+    font-weight: 300;
+}
+
+/* Main Content Area */
+.bottom-container {
+    padding: 6rem 1rem;
+    background-color: white;
+}
+
+.content-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.text {
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+    color: #475569;
+}
+
+/* Responsive adjustment */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; /* Hide links for mobile simplicity in this demo */
+    }
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+}

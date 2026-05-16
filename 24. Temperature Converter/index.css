@@ -1,0 +1,133 @@
+/* 
+    Project: Premium Temperature Converter Styles
+    Description: Scientific dashboard aesthetic with glassmorphic cards and high-precision inputs.
+*/
+
+:root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --card-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-temp: #38bdf8;
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: grid;
+    place-content: center;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.03) 0%, transparent 50%);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+}
+
+.container {
+    background-color: var(--card-bg);
+    width: 480px;
+    max-width: 95vw;
+    padding: 3rem;
+    border-radius: 2rem;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+header {
+    margin-bottom: 2.5rem;
+}
+
+.heading {
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* Individual Unit Card Styling */
+.converter-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.temp-card {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.temp-card:focus-within {
+    border-color: var(--accent-temp);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.1);
+}
+
+.temp-card label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+/* Input Styling */
+.input {
+    width: 140px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-align: right;
+    outline: none;
+    padding: 0.25rem;
+    transition: border-color 0.3s ease;
+}
+
+.input:focus {
+    border-color: var(--accent-temp);
+}
+
+/* Chrome, Safari, Edge, Opera - Hide number arrows */
+.input::-webkit-outer-spin-button,
+.input::-webkit-inner-spin-button {
+    appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox - Hide number arrows */
+.input[type=number] {
+    appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+/* Responsive adjustment */
+@media (max-width: 480px) {
+    .container {
+        padding: 2rem;
+    }
+    .temp-card {
+        padding: 1.25rem;
+    }
+}

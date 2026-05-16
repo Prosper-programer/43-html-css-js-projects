@@ -1,0 +1,54 @@
+<!-- 
+    Project: Age Calculator
+    Description: A modern tool to calculate exact age in years, months, and days.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator | Premium JS Project</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Main container for the application -->
+    <div class="container">
+        <!-- Header section with title and subtitle -->
+        <header>
+            <h1>Age Calculator</h1>
+            <p class="subtitle">Enter your birth date to calculate your exact age</p>
+        </header>
+
+        <!-- Main card UI for input and results -->
+        <div class="card">
+            <div class="input-group">
+                <label for="birthday">Date of Birth</label>
+                <input type="date" name="birthday" id="birthday">
+            </div>
+            
+            <!-- Interactive calculate button -->
+            <button id="btn" class="base-button">
+                <span>Calculate Age</span>
+                <div class="btn-shine"></div>
+            </button>
+
+            <!-- Placeholder for displaying calculated results -->
+            <div class="result-container" id="result-container">
+                <p id="result"></p>
+            </div>
+        </div>
+
+        <!-- Footer section -->
+        <footer>
+            <p>&copy; 2026 43JS Challenge</p>
+        </footer>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>

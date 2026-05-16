@@ -1,0 +1,87 @@
+/* 
+    Project: Button Ripple Interaction Styles
+    Description: Modern button with a local coordinate-based ripple expansion.
+*/
+
+:root {
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --btn-bg: rgba(255, 255, 255, 0.05);
+    --btn-border: rgba(255, 255, 255, 0.1);
+    --ripple-color: #38bdf8;
+    --text-color: #f8fafc;
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    display: grid;
+    place-content: center;
+    height: 100vh;
+    background: var(--bg-gradient);
+    font-family: var(--font-main);
+}
+
+/* Main Interactive Button */
+.btn {
+    background-color: var(--btn-bg);
+    backdrop-filter: blur(10px);
+    padding: 20px 45px;
+    border-radius: 12px;
+    border: 1px solid var(--btn-border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Button Text Layer */
+.btn span {
+    z-index: 2;
+    position: relative;
+    pointer-events: none; /* Let the mouse events pass to the button */
+}
+
+/* The Ripple Element (Animated via CSS, Positioned via JS) */
+.btn::before {
+    content: '';
+    position: absolute;
+    background-color: var(--ripple-color);
+    width: 0;
+    height: 0;
+    /* Custom properties set via JavaScript in index.js */
+    top: var(--yPos);
+    left: var(--xPos);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    opacity: 0.5;
+    transition: width 0.7s, height 0.7s, opacity 0.5s;
+    z-index: 1;
+}
+
+/* Expansion Trigger */
+.btn:hover::before {
+    width: 400px;
+    height: 400px;
+    opacity: 0.15; /* Settle into a subtle glow on hover */
+}
+
+/* Hover glow for the whole button */
+.btn:hover {
+    border-color: var(--ripple-color);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+}

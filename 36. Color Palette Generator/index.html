@@ -1,0 +1,72 @@
+<!-- 
+    Project: Color Palette Generator
+    Description: A tool to generate random color palettes and copy hex codes.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Palette Generator | Premium JS Project</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <header class="heading">
+            <h1>Color Palette Generator</h1>
+            <p class="subtitle">Click generate to discover new premium colors</p>
+            <button class="generate_palette">
+                <i class="fas fa-repeat"></i> <span>Generate Palette</span>
+            </button>
+        </header>
+
+        <main class="palette_container">
+            <!-- Palette Items -->
+            <div class="palette">
+                <div class="color" style="background-color: #3F3A45;"></div>
+                <div class="color_info">
+                    <p class="hex">#3F3A45</p>
+                    <i class="fas fa-copy"></i>
+                </div>
+            </div>
+            <div class="palette">
+                <div class="color" style="background-color: #00FFFF;"></div>
+                <div class="color_info">
+                    <p class="hex">#00FFFF</p>
+                    <i class="fas fa-copy"></i>
+                </div>
+            </div>
+            <div class="palette">
+                <div class="color" style="background-color: #FFE4C4;"></div>
+                <div class="color_info">
+                    <p class="hex">#FFE4C4</p>
+                    <i class="fas fa-copy"></i>
+                </div>
+            </div>
+            <div class="palette">
+                <div class="color" style="background-color: #8A67AA;"></div>
+                <div class="color_info">
+                    <p class="hex">#8A67AA</p>
+                    <i class="fas fa-copy"></i>
+                </div>
+            </div>
+            <div class="palette">
+                <div class="color" style="background-color: #A52A2A;"></div>
+                <div class="color_info">
+                    <p class="hex">#A52A2A</p>
+                    <i class="fas fa-copy"></i>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>

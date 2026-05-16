@@ -1,0 +1,63 @@
+<!-- 
+    Project: Premium Cinematic Trailer Popup (Project 43)
+    Description: A high-end movie preview interface featuring glassmorphic modals,
+    cinematic CDN video streaming, and professional typography.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinematic Trailer | 43JS Premium Suite</title>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="movie-card">
+            <div class="poster-viewport">
+                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1925&auto=format&fit=crop" alt="Cinematic Backdrop" class="movie-poster">
+                <div class="poster-overlay"></div>
+            </div>
+
+            <main class="movie-content">
+                <header class="movie-header">
+                    <span class="category-pill">Interstellar Odyssey</span>
+                    <h1>Cosmic Horizon</h1>
+                </header>
+
+                <p class="description">
+                    Journey beyond the edges of the known universe in this award-winning 
+                    cinematic masterpiece. Experience the breathtaking visuals of distant 
+                    galaxies and the profound silence of the deep void.
+                </p>
+
+                <button class="watch-btn btn">
+                    <i class="fas fa-play"></i> Watch Trailer
+                </button>
+            </main>
+        </div>
+    </div>
+
+    <!-- Cinematic Overlay Modal -->
+    <div class="trailer-container">
+        <div class="video-wrapper">
+            <video src="https://joy1.videvo.net/videvo_files/video/free/2019-11/large_watermarked/190828_27_Supernova_06_preview.mp4" controls poster="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=2022&auto=format&fit=crop"></video>
+            <button class="close-btn close" aria-label="Close Trailer">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>

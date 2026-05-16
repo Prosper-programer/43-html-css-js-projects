@@ -1,0 +1,148 @@
+/* 
+    Project: Luxury Analog Clock Styles
+    Description: Elegant mechanical-inspired design with a deep slate and gold palette.
+*/
+
+:root {
+    --bg-color: #0f172a;
+    --clock-bg: #1e293b;
+    --clock-border: #334155;
+    --accent-gold: #fbbf24;
+    --accent-silver: #94a3b8;
+    --text-color: #f8fafc;
+    --font-main: 'Outfit', sans-serif;
+    --hand-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-color);
+    font-family: var(--font-main);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Luxury Branding */
+.rolex {
+    text-transform: uppercase;
+    position: absolute;
+    left: 50%;
+    top: 70px;
+    z-index: 5;
+    transform: translateX(-50%);
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.rolex i {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--accent-gold);
+    margin-bottom: 4px;
+}
+
+.rolex div {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* Main Clock Face */
+.clock {
+    position: relative;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    border: 8px solid var(--clock-border);
+    background-color: var(--clock-bg);
+    box-shadow: 
+        0 20px 50px rgba(0,0,0,0.5),
+        inset 0 0 20px rgba(0,0,0,0.3);
+}
+
+/* Hour Markers (12, 3, 6, 9) */
+.number div {
+    position: absolute;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.twelve { top: 20px; left: 50%; transform: translateX(-50%); }
+.six    { bottom: 20px; left: 50%; transform: translateX(-50%); }
+.three  { right: 25px; top: 50%; transform: translateY(-50%); }
+.nine   { left: 25px; top: 50%; transform: translateY(-50%); }
+
+/* Hand Container & Mechanics */
+.arrows {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Center Pin Detail */
+.center-pin {
+    width: 15px;
+    height: 15px;
+    background: var(--accent-gold);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* Base Arrow (Hand) Styling */
+.arrows div {
+    position: absolute;
+    bottom: 50%;
+    transform-origin: bottom center;
+    border-radius: 10px 10px 0 0;
+    box-shadow: var(--hand-shadow);
+    z-index: 4;
+}
+
+.hour {
+    width: 8px;
+    height: 90px;
+    background-color: white;
+}
+
+.minute {
+    width: 6px;
+    height: 120px;
+    background-color: var(--accent-silver);
+}
+
+.second {
+    width: 3px;
+    height: 135px;
+    background-color: var(--accent-gold);
+    z-index: 6 !important;
+}
+
+/* Subtle hand tail effect */
+.second::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 20px;
+    background-color: var(--accent-gold);
+}

@@ -1,0 +1,62 @@
+<!-- 
+    Project: Modern Titanium Clock
+    Description: Advanced analog clock using CSS variables for marker positioning.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanium Clock | Premium JS Project</title>
+    
+    <!-- FontAwesome CDN for branding icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Main Clock Plate -->
+    <div class="clock">
+        <!-- Number Markers positioned via CSS variable --i -->
+        <div class="number">
+            <span style="--i : 12"><b>12</b></span>
+            <span style="--i : 1"><b>1</b></span>
+            <span style="--i : 2"><b>2</b></span>
+            <span style="--i : 3"><b>3</b></span>
+            <span style="--i : 4"><b>4</b></span>
+            <span style="--i : 5"><b>5</b></span>
+            <span style="--i : 6"><b>6</b></span>
+            <span style="--i : 7"><b>7</b></span>
+            <span style="--i : 8"><b>8</b></span>
+            <span style="--i : 9"><b>9</b></span>
+            <span style="--i : 10"><b>10</b></span>
+            <span style="--i : 11"><b>11</b></span>
+        </div>
+
+        <!-- Clock Hands -->
+        <div class="arrows">
+            <div class="hour"></div>
+            <div class="minute"></div>
+            <div class="second"></div>
+        </div>
+        
+        <!-- Center Branding -->
+        <div class="rolex">
+            <i class="fas fa-crown"></i>
+            <div>Rolex</div>
+        </div>
+
+        <!-- Mechanical Center Detail -->
+        <div class="center-pin"></div>
+    </div>
+
+    <!-- Clock Movement Logic -->
+    <script src="index.js"></script>
+</body>
+</html>

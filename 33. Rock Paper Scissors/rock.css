@@ -1,0 +1,261 @@
+/* 
+    Project: Premium RPS Gaming Styles (Project 33)
+    Description: Knowledge dashboard aesthetic with neon choice accents and glassmorphic viewport.
+    Part of: 43JS Challenge
+*/
+
+:root {
+    --bg-color: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --accent-player: #38bdf8;
+    --accent-computer: #f87171;
+    --accent-win: #4ade80;
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(circle at 10% 10%, rgba(56, 189, 248, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 90% 90%, rgba(248, 113, 113, 0.05) 0%, transparent 50%);
+    color: var(--text-primary);
+    display: grid;
+    place-content: center;
+    padding: 2rem 1.5rem;
+}
+
+.gaming-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 2.5rem;
+    padding: 3rem;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Header Section */
+.card-header {
+    margin-bottom: 3rem;
+}
+
+.icon-badge {
+    width: 60px;
+    height: 60px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 2px solid var(--accent-player);
+    border-radius: 18px;
+    display: grid;
+    place-content: center;
+    margin: 0 auto 1.25rem;
+    font-size: 1.75rem;
+    color: var(--accent-player);
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.2);
+}
+
+.card-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 0.5rem;
+}
+
+.card-header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+/* Choices Grid */
+.choices-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.choice-btn {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid var(--card-border);
+    border-radius: 1.5rem;
+    padding: 2rem 1rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.choice-btn i {
+    font-size: 2.5rem;
+    color: var(--accent-player);
+    transition: transform 0.3s ease;
+}
+
+.choice-btn span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+.choice-btn:hover {
+    background: rgba(56, 189, 248, 0.1);
+    border-color: var(--accent-player);
+    transform: translateY(-5px);
+}
+
+.choice-btn:hover i {
+    transform: scale(1.1);
+}
+
+.choice-btn:active {
+    transform: scale(0.95);
+}
+
+/* Result Display */
+.result-display {
+    background: rgba(15, 23, 42, 0.3);
+    border-radius: 2rem;
+    padding: 2rem;
+    margin-bottom: 3rem;
+    border: 1px solid var(--card-border);
+}
+
+.result-indicator {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.selection-box {
+    text-align: center;
+}
+
+.selection-box .label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.selection-box.player .label { color: var(--accent-player); }
+.selection-box.computer .label { color: var(--accent-computer); }
+
+.icon-view {
+    font-size: 3rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vs-badge {
+    background: var(--card-border);
+    padding: 0.5rem 1rem;
+    border-radius: 1rem;
+    font-weight: 800;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.result-display h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Score Board */
+.score-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.score-group {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--card-border);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.score-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.score-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+.score-group.player .score-value { color: var(--accent-player); }
+.score-group.computer .score-value { color: var(--accent-computer); }
+
+/* Buttons */
+.secondary-btn {
+    background: transparent;
+    border: 1px solid var(--card-border);
+    color: var(--text-muted);
+    padding: 0.75rem 1.5rem;
+    border-radius: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 auto;
+}
+
+.secondary-btn:hover {
+    border-color: var(--accent-computer);
+    color: var(--accent-computer);
+}
+
+/* Animations */
+.pulse {
+    animation: pulseIcon 2s infinite;
+}
+
+@keyframes pulseIcon {
+    0% { opacity: 0.3; transform: scale(0.9); }
+    50% { opacity: 0.6; transform: scale(1); }
+    100% { opacity: 0.3; transform: scale(0.9); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+    .gaming-card { padding: 2rem 1.5rem; }
+    .choices-grid { gap: 1rem; }
+    .choice-btn i { font-size: 2rem; }
+    .score-board { gap: 1rem; }
+}

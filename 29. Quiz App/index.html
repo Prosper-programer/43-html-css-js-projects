@@ -1,0 +1,96 @@
+<!-- 
+    Project: Premium Trivia Master (Quiz App)
+    Description: A high-end educational tool featuring dynamic state management and professional aesthetics.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia Master | Premium Quiz Dashboard</title>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="app-card">
+            
+            <!-- 1. Start / Hero Screen -->
+            <div id="default-screen" class="screen active">
+                <header class="hero-header">
+                    <div class="icon-badge">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h1>Trivia Master</h1>
+                    <p>Challenge your intellect with our curated knowledge deck.</p>
+                </header>
+                <button id="start-quiz" class="primary-btn pulse">Begin Knowledge Deck</button>
+            </div>
+
+            <!-- 2. Interactive Question Screen -->
+            <div id="question-area" class="screen">
+                <header class="quiz-header">
+                    <div id="question">
+                        <h2>Initializing Question...</h2>
+                    </div>
+                    
+                    <div class="quiz-meta">
+                        <div class="meta-item">
+                            <span class="label">Progress</span>
+                            <span class="value"><span id="current-question-number">1</span> of <span class="question-num">5</span></span>
+                        </div>
+                        <div class="meta-item accent">
+                            <span class="label">Net Score</span>
+                            <span class="value" id="score">0</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-container">
+                        <div id="progress" class="progress-fill"></div>
+                    </div>
+                </header>
+
+                <main id="answer-container" class="options-grid">
+                    <!-- Dynamic answer buttons populated via JS -->
+                </main>
+            </div>
+
+            <!-- 3. Final Performance Summary Screen -->
+            <div id="result" class="screen">
+                <header class="result-header">
+                    <div class="award-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h1>Session Results</h1>
+                </header>
+                
+                <section class="result-body">
+                    <p class="score-summary">
+                        Performance: <span id="final-result" class="high-score">0</span> / <span class="question-num">5</span>
+                    </p>
+                    <h3 id="result-message" class="message">Reviewing results...</h3>
+                </section>
+
+                <footer class="result-footer">
+                    <button id="restart-btn" class="secondary-btn">
+                        <i class="fas fa-redo"></i> Reinitialize Session
+                    </button>
+                </footer>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Trivia Engine -->
+    <script src="index.js"></script>
+</body>
+</html>

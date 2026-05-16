@@ -1,0 +1,78 @@
+<!-- 
+    Project: Premium Todo Dashboard (V1)
+    Description: A high-end task management tool with live progress tracking and persistent storage.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus TODO | Premium Productivity Widget</title>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="app-card">
+            <!-- Header Section -->
+            <header class="header">
+                <div class="title-area">
+                    <h1>Focus List</h1>
+                    <p class="date-display" id="current-date">Organize your thoughts</p>
+                </div>
+            </header>
+
+            <!-- Progress Dashboard Card -->
+            <section class="progress-section" id="progress-container">
+                <div class="progress-card">
+                    <div class="progress-details">
+                        <h3>Your Progress</h3>
+                        <p class="motivation-text">Keep the momentum going!</p>
+                        <div class="progress-rail">
+                            <div id="progress-bar" class="progress-fill"></div>
+                        </div>
+                    </div>
+                    <div class="progress-stat">
+                        <div class="stat-circle">
+                            <span id="todo-done">0</span> / <span id="number-todo">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Task Input Area -->
+            <section class="input-section">
+                <form class="add-todo-form" id="todo-form">
+                    <input type="text" id="add_todo" placeholder="Add a new goal..." autocomplete="off">
+                    <button type="submit" id="add">+</button>
+                </form>
+            </section>
+
+            <!-- Task List Container -->
+            <main class="todo-list-container">
+                <div id="todo_container" class="todo-grid"></div>
+
+                <!-- Empty State Illustration -->
+                <div class="empty-state" id="not-found">
+                    <div class="illustration">
+                        <img src="./svg/Notebook-rafiki.svg" alt="No tasks found">
+                    </div>
+                    <p>Your list is clear. Time to start fresh!</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Productivity Engine -->
+    <script src="index.js"></script>
+</body>
+</html>

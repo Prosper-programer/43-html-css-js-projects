@@ -1,0 +1,126 @@
+/* 
+    Project: Premium Loan Calculator Styles
+    Description: Professional financial interface with high-contrast inputs and results.
+*/
+
+:root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --card-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-color: #38bdf8;
+    --input-bg: rgba(255, 255, 255, 0.05);
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: grid;
+    place-content: center;
+    height: 100vh;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    padding: 1rem;
+}
+
+.container {
+    background-color: var(--card-bg);
+    max-width: 450px;
+    width: 100%;
+    padding: 2.5rem;
+    border-radius: 1.5rem;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* Input Form Styling */
+.calculator-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.input {
+    width: 100%;
+    height: 48px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 0.75rem;
+    padding: 0 1rem;
+    color: white;
+    font-size: 1.1rem;
+    font-family: inherit;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.1);
+}
+
+/* Results Section Highlight */
+.results {
+    margin-top: 1rem;
+    background: rgba(56, 189, 248, 0.05);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    text-align: center;
+    border: 1px dashed rgba(56, 189, 248, 0.2);
+}
+
+.results h3 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.payment {
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: var(--accent-color);
+}
+
+/* Responsive adjustment */
+@media (max-width: 480px) {
+    .container {
+        padding: 1.5rem;
+    }
+}

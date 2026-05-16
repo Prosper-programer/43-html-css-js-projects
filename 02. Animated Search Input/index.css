@@ -1,0 +1,114 @@
+/* 
+    Project: Animated Search Input Styles
+    Description: Modern glassmorphic search bar with smooth width transitions.
+*/
+
+:root {
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --container-bg: rgba(255, 255, 255, 0.95);
+    --input-color: #333;
+    --placeholder-color: #999;
+    --transition-speed: 0.6s;
+    --shadow-main: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: grid;
+    place-content: center;
+    height: 100vh;
+    background: var(--bg-gradient);
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Main Search Container */
+.search-container {
+    display: flex;
+    align-items: center;
+    background-color: var(--container-bg);
+    padding: 10px;
+    width: 350px; /* Expanded width */
+    height: 60px;
+    border-radius: 50px;
+    box-shadow: var(--shadow-main);
+    position: relative;
+    transition: width var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    backdrop-filter: blur(5px);
+}
+
+/* Magnifier Icon (Controller) */
+.magnifier {
+    font-size: 24px;
+    color: #555;
+    cursor: pointer;
+    position: absolute;
+    left: 18px;
+    transition: color 0.3s;
+    z-index: 2;
+}
+
+.magnifier:hover {
+    color: #000;
+}
+
+/* Search Input Field */
+.input {
+    margin-left: 50px;
+    margin-right: 40px;
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    font-size: 1.1rem;
+    color: var(--input-color);
+    background-color: transparent;
+    transition: opacity 0.3s, transform 0.3s;
+    font-family: inherit;
+}
+
+.input::placeholder {
+    color: var(--placeholder-color);
+}
+
+/* Microphone Icon */
+.mic-icon {
+    font-size: 20px;
+    color: #777;
+    cursor: pointer;
+    position: absolute;
+    right: 20px;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+/* Active State (Collapsed) 
+   Note: I'm keeping the user's logic where 'active' toggles the state, 
+   but refining the visuals.
+*/
+.search-container.active {
+    width: 60px; /* Collapsed state */
+}
+
+.search-container.active .input {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(20px);
+}
+
+.search-container.active .mic-icon {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.5);
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+    .search-container:not(.active) {
+        width: 90vw;
+    }
+}

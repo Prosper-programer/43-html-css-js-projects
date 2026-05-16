@@ -1,0 +1,134 @@
+/* 
+    Project: Kanban Board Styles
+    Hierarchy: Design System -> Global Styles -> Layout -> Components -> Animations -> Responsive
+*/
+
+:root {
+    --primary-color: #6366f1;
+    --primary-hover: #4f46e5;
+    --bg-gradient: linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%);
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --list-bg: rgba(255, 255, 255, 0.1);
+    --text-main: #1f2937;
+    --text-light: #f3f4f6;
+    --text-muted: #9ca3af;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* Reset and Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-light);
+    padding: 20px;
+}
+
+/* Layout Containers */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 2rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #fff;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.board {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+/* Components */
+.list {
+    background: var(--list-bg);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    width: 32%;
+    min-height: 450px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background-color 0.3s ease;
+}
+
+.list h2 {
+    color: #fff;
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-align: left;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.card {
+    background: var(--card-bg);
+    color: var(--text-main);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 0.75rem;
+    cursor: grab;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 500;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary-color);
+}
+
+/* Animations & States */
+.card:active {
+    cursor: grabbing;
+    transform: scale(1.02) rotate(-2deg);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.list.over {
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px dashed var(--primary-color);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .board {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .list {
+        width: 100%;
+        min-height: auto;
+    }
+}

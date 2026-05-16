@@ -1,0 +1,57 @@
+<!-- 
+    Project: Premium Loan Calculator
+    Description: A precision financial tool for calculating monthly loan payments with real-time updates.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Calculator | Premium JS Project</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Loan Calculator</h1>
+            <p>Calculate your monthly commitments instantly</p>
+        </header>
+
+        <main class="calculator-body">
+            <!-- Loan Amount Input -->
+            <div class="input-group">
+                <label for="loan-amount">Loan Amount ($)</label>
+                <input class="input" oninput="calculateLoan()" type="number" id="loan-amount" min="1" max="500000" value="10000">
+            </div>
+
+            <!-- Interest Rate Input -->
+            <div class="input-group">
+                <label for="intrest-Rate">Interest Rate (%)</label>
+                <input class="input" oninput="calculateLoan()" type="number" id="intrest-Rate" min="0" max="100" value="10" step=".1">
+            </div>
+
+            <!-- Tenure Input -->
+            <div class="input-group">
+                <label for="Months-To-Pay">Months to Pay</label>
+                <input class="input" oninput="calculateLoan()" type="number" id="Months-To-Pay" min="1" max="120" value="12">
+            </div>
+
+            <!-- Results Section -->
+            <div class="results">
+                <h3>Estimated Monthly Payment</h3>
+                <p class="payment" id="payment">$0.00</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Calculation Logic -->
+    <script src="index.js"></script>
+</body>
+</html>

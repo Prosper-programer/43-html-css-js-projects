@@ -1,0 +1,55 @@
+<!-- 
+    Project: Premium Pomodoro Timer
+    Description: A minimalist productivity tool designed for deep focus and efficient session tracking.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer | Premium Focus Tool</title>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="title">Focus Session</h1>
+            <p class="subtitle">Time to get things done</p>
+        </header>
+
+        <!-- Timer Display -->
+        <div class="timer-display">
+            <h2 id="timer">25:00</h2>
+        </div>
+
+        <!-- Controls Wrapper -->
+        <div class="btn-wrapper">
+            <button id="start" title="Start Session">
+                <i class="fa-solid fa-play"></i>
+                <span>Start</span>
+            </button>
+            <button id="stop" title="Stop Session">
+                <i class="fa-solid fa-pause"></i>
+                <span>Pause</span>
+            </button>
+            <button id="reset" title="Reset Session">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span>Reset</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Timer Engine -->
+    <script src="index.js"></script>
+</body>
+</html>

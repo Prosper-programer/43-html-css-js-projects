@@ -1,0 +1,109 @@
+<!-- 
+    Project: Premium Form Validation (Project 31)
+    Description: A high-end registration interface with real-time 
+    validation, glassmorphic inputs, and professional feedback loops.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration | 43JS Premium Suite</title>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="auth-card">
+            <header class="card-header">
+                <div class="icon-badge">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h1>Create Account</h1>
+                <p>Initialize your professional credentials.</p>
+            </header>
+
+            <form id="registration-form" class="auth-form">
+                <div class="form-group" id="group-username">
+                    <label for="UserName">Professional Username</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user input-icon"></i>
+                        <input
+                            type="text"
+                            id="UserName"
+                            name="UserName"
+                            placeholder="e.g. tech_visionary"
+                        />
+                        <i class="fas fa-check-circle status-icon success"></i>
+                        <i class="fas fa-exclamation-circle status-icon error"></i>
+                    </div>
+                    <small class="error-msg">Username must be at least 3 characters.</small>
+                </div>
+
+                <div class="form-group" id="group-email">
+                    <label for="Email">Corporate Email</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input
+                            type="email"
+                            id="Email"
+                            name="Email"
+                            placeholder="name@company.com"
+                        />
+                        <i class="fas fa-check-circle status-icon success"></i>
+                        <i class="fas fa-exclamation-circle status-icon error"></i>
+                    </div>
+                    <small class="error-msg">Please provide a valid email address.</small>
+                </div>
+
+                <div class="form-group" id="group-password">
+                    <label for="Password">Secure Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input
+                            type="password"
+                            id="Password"
+                            name="Password"
+                            placeholder="••••••••"
+                        />
+                        <i class="fas fa-check-circle status-icon success"></i>
+                        <i class="fas fa-exclamation-circle status-icon error"></i>
+                    </div>
+                    <small class="error-msg">Password must be at least 8 characters.</small>
+                </div>
+
+                <div class="form-group" id="group-confirm">
+                    <label for="Confirm_Password">Verify Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-shield-alt input-icon"></i>
+                        <input
+                            type="password"
+                            id="Confirm_Password"
+                            name="Confirm_Password"
+                            placeholder="••••••••"
+                        />
+                        <i class="fas fa-check-circle status-icon success"></i>
+                        <i class="fas fa-exclamation-circle status-icon error"></i>
+                    </div>
+                    <small class="error-msg">Passwords do not match.</small>
+                </div>
+
+                <button type="submit" class="submit-btn primary-btn pulse">
+                    Complete Registration <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

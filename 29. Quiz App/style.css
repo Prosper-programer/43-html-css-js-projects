@@ -1,0 +1,272 @@
+/* 
+    Project: Premium Trivia Master Styles
+    Description: Knowledge dashboard aesthetic with glassmorphic screens and high-precision feedback.
+*/
+
+:root {
+    --bg-color: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --accent-primary: #38bdf8;
+    --accent-success: #22c55e;
+    --accent-danger: #ef4444;
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 100% 100%, rgba(34, 197, 94, 0.05) 0%, transparent 50%);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    display: grid;
+    place-content: center;
+    padding: 2rem 1rem;
+}
+
+.main-wrapper {
+    width: 100%;
+    max-width: 600px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+.app-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 2.5rem;
+    padding: 3rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+/* Screen Visibility Logic */
+.screen {
+    display: none;
+    animation: slideUp 0.5s ease-out;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* 1. Hero Screen Styling */
+.hero-header {
+    margin-bottom: 2.5rem;
+}
+
+.icon-badge {
+    width: 80px;
+    height: 80px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 2px solid var(--accent-primary);
+    border-radius: 24px;
+    display: grid;
+    place-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2.5rem;
+    color: var(--accent-primary);
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.2);
+}
+
+.hero-header h1 {
+    font-size: 2.75rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin-bottom: 0.75rem;
+}
+
+.hero-header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Buttons */
+.primary-btn {
+    background: var(--accent-primary);
+    color: var(--bg-color);
+    border: none;
+    padding: 1.25rem 2.5rem;
+    border-radius: 1.25rem;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px -5px rgba(56, 189, 248, 0.4);
+}
+
+/* 2. Quiz Screen Styling */
+.quiz-header {
+    margin-bottom: 2.5rem;
+}
+
+#question h2 {
+    font-size: 1.5rem;
+    line-height: 1.4;
+    margin-bottom: 2rem;
+}
+
+.quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.meta-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.meta-item.accent { align-items: flex-end; }
+
+.meta-item .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+.meta-item .value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.meta-item.accent .value { color: var(--accent-primary); }
+
+/* Progress Rail */
+.progress-container {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent-primary);
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Options Grid */
+.options-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.answer-button {
+    text-align: left;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--card-border);
+    padding: 1.25rem;
+    border-radius: 1.25rem;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.answer-button:hover:not(.correct):not(.incorrect) {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: var(--accent-primary);
+    transform: translateX(5px);
+}
+
+.answer-button.correct {
+    background: rgba(34, 197, 94, 0.15);
+    border-color: var(--accent-success);
+    color: var(--accent-success);
+}
+
+.answer-button.incorrect {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: var(--accent-danger);
+    color: var(--accent-danger);
+    opacity: 0.8;
+}
+
+/* 3. Results Screen Styling */
+.award-icon {
+    font-size: 4rem;
+    color: #fbbf24;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 15px rgba(251, 191, 36, 0.3));
+}
+
+.score-summary {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.high-score {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.message {
+    font-size: 1.75rem;
+    color: var(--accent-primary);
+    margin-bottom: 2.5rem;
+}
+
+.secondary-btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--card-border);
+    padding: 1rem 2rem;
+    border-radius: 1rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.secondary-btn:hover {
+    color: #fff;
+    border-color: #fff;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(56, 189, 248, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+}
+
+.pulse { animation: pulse 2s infinite; }
+
+/* Responsive adjustment */
+@media (max-width: 480px) {
+    .app-card { padding: 2rem; }
+}

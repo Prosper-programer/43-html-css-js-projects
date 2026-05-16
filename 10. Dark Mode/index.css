@@ -1,0 +1,116 @@
+/* 
+    Project: Theme Switcher Styles
+    Description: Utilizes CSS variables for seamless light/dark mode transitions.
+*/
+
+:root {
+    /* Light Theme Variables */
+    --bg-color: #f8fafc;
+    --text-color: #0f172a;
+    --card-bg: #ffffff;
+    --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    --toggle-bg: #e2e8f0;
+    --toggle-circle: #ffffff;
+    --font-main: 'Outfit', sans-serif;
+}
+
+body.dark {
+    /* Dark Theme Variables */
+    --bg-color: #0f172a;
+    --text-color: #f8fafc;
+    --card-bg: #1e293b;
+    --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    --toggle-bg: #334155;
+    --toggle-circle: #0f172a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    padding: 2rem;
+}
+
+/* Toggle Switch Styling */
+.toggle-container {
+    margin-bottom: 3rem;
+}
+
+.input {
+    display: none;
+}
+
+.label {
+    width: 70px;
+    height: 35px;
+    background-color: var(--toggle-bg);
+    display: block;
+    border-radius: 50px;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.4s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.circle {
+    width: 27px;
+    height: 27px;
+    background-color: var(--toggle-circle);
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    left: 4px;
+    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55), background-color 0.4s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Toggle Animation */
+.input:checked + .label .circle {
+    transform: translateX(33px);
+}
+
+/* Content Area Styling */
+.content {
+    text-align: center;
+    max-width: 600px;
+}
+
+.content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.content p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    opacity: 0.8;
+}
+
+/* Sample Card */
+.card {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 1.5rem;
+    box-shadow: var(--card-shadow);
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.card h3 {
+    margin-bottom: 1rem;
+    font-weight: 600;
+}

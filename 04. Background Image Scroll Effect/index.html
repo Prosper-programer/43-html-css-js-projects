@@ -1,0 +1,48 @@
+<!-- 
+    Project: Background Image Scroll Effect
+    Description: A smooth parallax-style zoom and fade effect on the hero background image.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scroll Experience | Premium JS Project</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Background image container that will be animated via JS -->
+    <div class="bg-image" id="bg-image"></div>
+    
+    <!-- Content overlay container -->
+    <div class="container">
+        <header class="hero-text">
+            <h1>Nature's Gateway</h1>
+            <p class="subtitle">Experience the depth of the wilderness through motion</p>
+        </header>
+
+        <section class="content-body">
+            <p>Scroll down to witness the background image fade and zoom in a smooth parallax movement. This effect creates a sense of depth and focus as you dive deeper into the content.</p>
+            
+            <p>Built using Vanilla JavaScript, we capture the scroll position to dynamically calculate the opacity and scaling of the background element, providing an immersive transition for any modern landing page.</p>
+
+            <p>The "background-attachment: fixed" CSS property ensures the image feels anchored while the mathematical offsets in JavaScript handle the zooming logic relative to your viewport height.</p>
+
+            <p>Continue scrolling to see the transition complete. This pattern is ideal for hero sections that transition into detailed feature lists or storytelling segments.</p>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 43JS Challenge | Dynamic Scroll Experience</p>
+        </footer>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>

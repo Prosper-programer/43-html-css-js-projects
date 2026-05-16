@@ -1,0 +1,53 @@
+<!-- 
+    Project: Premium Dice Roller (Project 32)
+    Description: A high-end probability simulator featuring FontAwesome icons 
+    and glassmorphic gaming aesthetics.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice Roller | Premium Gaming Suite</title>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="diecs.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="gaming-card">
+            <header class="card-header">
+                <div class="icon-badge">
+                    <i class="fas fa-dice"></i>
+                </div>
+                <h1>Dice Roller</h1>
+                <p>Initialize a high-precision probability sweep.</p>
+            </header>
+
+            <main class="dice-viewport">
+                <div class="dices" id="dice-container">
+                    <i class="fas fa-dice-one dice-icon"></i>
+                    <i class="fas fa-dice-one dice-icon"></i>
+                </div>
+            </main>
+
+            <footer class="card-footer">
+                <button id="btn" class="primary-btn pulse">
+                    <i class="fas fa-random"></i> Roll the Dice
+                </button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Probability Engine -->
+    <script src="dice.js"></script>
+</body>
+</html>

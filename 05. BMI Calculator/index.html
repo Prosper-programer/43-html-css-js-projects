@@ -1,0 +1,66 @@
+<!-- 
+    Project: BMI Calculator
+    Description: A tool to calculate Body Mass Index with visual health category feedback.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator | Premium JS Project</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="heading">BMI Calculator</h1>
+            <p class="subtitle">Calculate your Body Mass Index instantly</p>
+        </header>
+
+        <div class="card">
+            <!-- Height Input Section -->
+            <div class="input-group">
+                <label for="height">Height (cm)</label>
+                <input type="number" id="height" class="input" value="180" placeholder="e.g. 180">
+            </div>
+
+            <!-- Weight Input Section -->
+            <div class="input-group">
+                <label for="weight">Weight (kg)</label>
+                <input type="number" id="weight" class="input" value="80" placeholder="e.g. 80">
+            </div>
+
+            <!-- Action Button -->
+            <button class="btn" id="btn">
+                <span>Calculate BMI</span>
+                <div class="btn-shine"></div>
+            </button>
+
+            <!-- Result Display -->
+            <div class="result-box" id="result-box">
+                <div class="bmi-value-wrapper">
+                    <label>Your BMI</label>
+                    <input type="text" id="input-result" readonly placeholder="0.0">
+                </div>
+                
+                <div class="condition-wrapper">
+                    <p>Condition: <span id="Weight-condition">Waiting...</span></p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 43JS Challenge | Health & Wellness</p>
+        </footer>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!-- 
+    Project: Premium Profile Statistics
+    Description: An interactive stats dashboard featuring high-performance counting animations.
+    Part of: 43JS Challenge
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Stats | Premium Portfolio Widget</title>
+    
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Stat Card: Experience -->
+        <div class="stats-card">
+            <i class="fas fa-briefcase icon"></i>
+            <div class="counter" data-cell="15">0</div>
+            <h4>Years Experience</h4>
+        </div>
+
+        <!-- Stat Card: Web Projects -->
+        <div class="stats-card">
+            <i class="fas fa-code icon"></i>
+            <div class="counter" data-cell="260">0</div>
+            <h4>Websites Made</h4>
+        </div>
+
+        <!-- Stat Card: Mobile Apps -->
+        <div class="stats-card">
+            <i class="fas fa-mobile-screen-button icon"></i>
+            <div class="counter" data-cell="27">0</div>
+            <h4>Apps Built</h4>
+        </div>
+    </div>
+
+    <!-- Stats Animation Engine -->
+    <script src="index.js"></script>
+</body>
+</html>

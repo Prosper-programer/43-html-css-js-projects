@@ -1,0 +1,150 @@
+/* 
+    Project: Premium Counter Styles (Project 34)
+    Description: Knowledge dashboard aesthetic with glassmorphic cards and dynamic state-driven colors.
+    Part of: 43JS Challenge
+*/
+
+:root {
+    --bg-color: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --accent-primary: #38bdf8;
+    --accent-secondary: #818cf8;
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --font-main: 'Outfit', sans-serif;
+    
+    /* State Colors */
+    --color-positive: #4ade80;
+    --color-negative: #f87171;
+    --color-neutral: #f8fafc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(circle at 10% 10%, rgba(56, 189, 248, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 90% 90%, rgba(129, 140, 248, 0.05) 0%, transparent 50%);
+    color: var(--text-primary);
+    display: grid;
+    place-content: center;
+    padding: 1.5rem;
+}
+
+.counter-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--card-border);
+    border-radius: 2.5rem;
+    padding: 3rem;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Header Section */
+.card-header {
+    margin-bottom: 3rem;
+}
+
+.icon-badge {
+    width: 60px;
+    height: 60px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 2px solid var(--accent-primary);
+    border-radius: 18px;
+    display: grid;
+    place-content: center;
+    margin: 0 auto 1.25rem;
+    font-size: 1.75rem;
+    color: var(--accent-primary);
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.2);
+}
+
+.card-header h1 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 0.5rem;
+}
+
+.card-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Counter Viewport */
+.counter-viewport {
+    margin-bottom: 3rem;
+}
+
+.value {
+    font-size: 7rem;
+    font-weight: 800;
+    color: var(--color-neutral);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: block;
+    line-height: 1;
+}
+
+.value.positive { color: var(--color-positive); }
+.value.negative { color: var(--color-negative); }
+
+/* Control Buttons */
+.control-grid {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+}
+
+.control-btn {
+    width: 65px;
+    height: 65px;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    color: var(--text-primary);
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: grid;
+    place-content: center;
+}
+
+.control-btn:hover {
+    background: var(--accent-primary);
+    color: var(--bg-color);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3);
+    border-color: transparent;
+}
+
+.control-btn.accent:hover {
+    background: var(--accent-secondary);
+    box-shadow: 0 10px 20px rgba(129, 140, 248, 0.3);
+}
+
+.control-btn:active {
+    transform: scale(0.9);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+    .counter-card { padding: 2.5rem 1.5rem; }
+    .value { font-size: 5rem; }
+}
