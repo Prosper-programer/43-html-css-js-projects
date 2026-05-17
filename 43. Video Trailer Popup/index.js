@@ -6,29 +6,33 @@
 */
 
 const trailerContainer = document.querySelector('.trailer-container');
-const videoElement = document.querySelector('video');
+const iframe = document.querySelector('#trailer-video');
 const watchBtn = document.querySelector('.watch-btn');
 const closeBtn = document.querySelector('.close-btn');
+
+// Store the original source to append autoplay later
+const iframeSrc = iframe.src;
 
 /**
  * Opens the cinematic modal:
  * 1. Adds the 'active' class to trigger CSS transitions
- * 2. Starts the video playback
+ * 2. Starts the video playback using autoplay
  */
 function openTrailer() {
     trailerContainer.classList.add('active');
-    videoElement.play();
+    // Start autoplay for YouTube video
+    iframe.src = iframeSrc + "?autoplay=1";
 }
 
 /**
  * Closes the cinematic modal:
  * 1. Removes the 'active' class
- * 2. Pauses and resets the video to the beginning
+ * 2. Pauses the video by resetting the iframe src
  */
 function closeTrailer() {
     trailerContainer.classList.remove('active');
-    videoElement.pause();
-    videoElement.currentTime = 0;
+    // Resetting src stops the video
+    iframe.src = iframeSrc;
 }
 
 // Event Listeners
@@ -41,4 +45,3 @@ trailerContainer.addEventListener('click', (e) => {
         closeTrailer();
     }
 });
-
